@@ -1,0 +1,6 @@
+{
+  "name": "Cost Effective Seismometer — SIT 3D Deck",
+  "description": "An interactive 3D spatial presentation for the Shaggar Institute of Technology Cost Effective Seismometer project.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

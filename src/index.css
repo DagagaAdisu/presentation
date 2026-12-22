@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-sit-deep: #061c21;
+  --color-sit-petrol: #082a30;
+  --color-sit-teal: #0e3c44;
+  --color-sit-ring: #1d4e56;
+  --color-sit-mist: #dce7e6;
+  --color-sit-mist-soft: #edf3f2;
+  --color-sit-orange: #ff5a1f;
+  --color-sit-orange-soft: #ff7a47;
+  --color-sit-ink: #082a30;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #061c21;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek range slider for Earthquake Simulator */
+input[type="range"].sit-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(8, 42, 48, 0.22);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].sit-slider-dark {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+input[type="range"].sit-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ff5a1f;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].sit-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].sit-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ff5a1f;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+}
+
+/* Slide entrance / exit choreography with subtle 3D perspective */
+@keyframes slideEnterRight {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(38px, 12px, -40px) rotateY(-4deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes slideEnterLeft {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(-38px, 12px, -40px) rotateY(4deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes itemRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.slide-enter-forward {
+  animation: slideEnterRight 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.slide-enter-backward {
+  animation: slideEnterLeft 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stagger-1 {
+  animation: itemRise 420ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+}
+.stagger-2 {
+  animation: itemRise 420ms cubic-bezier(0.16, 1, 0.3, 1) 130ms both;
+}
+.stagger-3 {
+  animation: itemRise 420ms cubic-bezier(0.16, 1, 0.3, 1) 190ms both;
+}
+.stagger-4 {
+  animation: itemRise 420ms cubic-bezier(0.16, 1, 0.3, 1) 250ms both;
+}
+
+/* Custom subtle scrollbars inside drawers */
+.sit-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.sit-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sit-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 90, 31, 0.35);
+  border-radius: 999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-enter-forward,
+  .slide-enter-backward,
+  .stagger-1,
+  .stagger-2,
+  .stagger-3,
+  .stagger-4 {
+    animation: none !important;
+  }
+}
